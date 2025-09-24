@@ -13,7 +13,7 @@ Production-style QA project demonstrating:
 
 ---
 
-## 🗺 Architecture
+##  Architecture
 
 ```mermaid
 flowchart LR
@@ -33,7 +33,7 @@ flowchart LR
 
 ---
 
-## 📂 Repo Structure
+##  Repo Structure
 
 ```
 qaops-suite/
@@ -77,7 +77,7 @@ qaops-suite/
 
 ---
 
-## 🚀 Quickstart (Local)
+##  Quickstart (Local)
 
 ```bash
 # 1) Start Postgres + API
@@ -100,7 +100,7 @@ open http://localhost:8000/docs
 
 ---
 
-## 🧪 Quality Gates
+##  Quality Gates
 
 - **pytest** for API/contract tests
 - **JSON Schema** validation for event payloads
@@ -109,7 +109,7 @@ open http://localhost:8000/docs
 
 ---
 
-## 🗄 SQL Workflows (Defect Leakage & Release Stability)
+##  SQL Workflows (Defect Leakage & Release Stability)
 
 Key tables: `defects`, `test_runs`, `deployments`.  
 See `sql/procedures.sql` for functions:
@@ -126,7 +126,7 @@ SELECT * FROM fn_release_stability(90);
 
 ---
 
-## ☁️ Deploying to AWS ECS + RDS
+##  Deploying to AWS ECS + RDS
 
 - Build & push Docker image (CI does the build)
 - Create **RDS PostgreSQL** (see `infra/rds-setup.md`)
@@ -135,21 +135,22 @@ SELECT * FROM fn_release_stability(90);
 
 ---
 
-## 📸 Screenshots
+##  Screenshots
 
-All visuals in `screenshots/` were generated with sample data:
-- `defect_leakage_trend.png`
-- `release_stability.png`
-- `ci_pipeline.png`
-- `ecs_architecture.png`
-- `jira_dashboard_mock.png`
-- `api_test_report.png`
+All visuals were generated with sample data:
 
-> These emulate “realistic” dashboards for portfolio demonstration.
+![Defect Leakage Trend](screenshots/defect_leakage_trend.png)  
+![Release Stability](screenshots/release_stability.png)  
+![CI Pipeline](screenshots/ci_pipeline.png)  
+![ECS Architecture](screenshots/ecs_architecture.png)  
+![JIRA Dashboard](screenshots/jira_dashboard_mock.png)  
+![API Test Report](screenshots/api_test_report.png)
+
+
 
 ---
 
-## ✅ What’s Included
+##  What’s Included
 
 - Fully dockerized **FastAPI** backend
 - **PostgreSQL** schema + sample data + metrics functions
@@ -161,13 +162,13 @@ All visuals in `screenshots/` were generated with sample data:
 
 ---
 
-## 🧰 Tech Stack
+##  Tech Stack
 
 **Python, FastAPI, Pytest, JSON Schema, Selenium, PostgreSQL, Docker, GitHub Actions, AWS ECS, AWS RDS**
 
 ---
 
-## 🔒 Environment Variables
+##  Environment Variables
 
 The API reads:
 - `DATABASE_URL` (e.g., `postgresql+psycopg2://postgres:postgres@db:5432/qaops`)
@@ -176,6 +177,6 @@ These are set in `docker-compose.yml` for local usage. For ECS, set in task def.
 
 ---
 
-## 📜 License
+##  License
 
 MIT
