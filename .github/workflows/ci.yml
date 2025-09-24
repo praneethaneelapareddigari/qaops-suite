@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install API deps
+        working-directory: backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest flake8 requests jsonschema
+
+      - name: Lint
+        run: flake8 backend tests
+
+      - name: Start services
+        run: docker compose up -d --build db
+
+      - name: Wait for DB
+        run: |
+          for i in {1..30}; do
+            docker exec qaops-db pg_isready -U postgres && break
+            sleep 2
+          done
+
+      - name: Init DB schema and seed
+        run: |
+          docker exec -i qaops-db psql -U postgres -d qaops < sql/init.sql
+          docker exec -i qaops-db psql -U postgres -d qaops < sql/sample_data.sql
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Build Docker image
+        run: docker build -t qaops-api:ci ./backend

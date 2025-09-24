@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:15
+    container_name: qaops-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: qaops
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./sql:/sql:ro
+
+  api:
+    build: ./backend
+    container_name: qaops-api
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/qaops
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+
+volumes:
+  dbdata:

@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS test_runs (
+  id SERIAL PRIMARY KEY,
+  suite VARCHAR(100) NOT NULL,
+  status VARCHAR(20) NOT NULL,
+  total INT DEFAULT 0,
+  passed INT DEFAULT 0,
+  failed INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS defects (
+  id SERIAL PRIMARY KEY,
+  title VARCHAR(200) NOT NULL,
+  severity VARCHAR(20) NOT NULL,
+  found_phase VARCHAR(30) NOT NULL, -- pre-release or post-release
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS deployments (
+  id SERIAL PRIMARY KEY,
+  version VARCHAR(50) NOT NULL,
+  status VARCHAR(20) NOT NULL,
+  incidents INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
