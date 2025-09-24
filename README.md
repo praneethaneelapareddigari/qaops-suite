@@ -17,14 +17,15 @@ Production-style QA project demonstrating:
 
 ```mermaid
 flowchart LR
-  A[Dev pushes PR] -->|GitHub Actions| B[CI: lint + tests + build]
-  B --> C{Quality Gates}
-  C -->|pass| D[Docker Image]
-  D --> E[ECS Service]
-  E --> F[RDS (PostgreSQL)]
-  E --> G[FastAPI Backend]
-  G --> H[Metrics Tables (defects, test_runs, deployments)]
-  H --> I[Dashboards & Reports]
+  A[Dev pushes PR] -->|GitHub Actions| B[CI: lint + tests + build];
+  B --> C{Quality Gates};
+  C -->|pass| D[Docker Image];
+  D --> E[ECS Service];
+  E --> F[RDS / PostgreSQL];
+  E --> G[FastAPI Backend];
+  G --> H[Metrics Tables: defects · test_runs · deployments];
+  H --> I[Dashboards & Reports];
+
 ```
 
 **Local**: Docker Compose runs `api` (FastAPI) + `db` (Postgres).  
